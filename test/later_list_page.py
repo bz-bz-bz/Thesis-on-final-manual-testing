@@ -27,3 +27,14 @@ class AddtolistPage:
         self.wait.until(
             EC.element_to_be_clickable(self.watch_later_bttn)
             ).click()
+
+    def get_button_pressed_status(self) -> str:
+        """Возвращает текстовое значение атрибута aria-pressed у кнопки."""
+        button = self.wait.until(
+            EC.presence_of_element_located(self.watch_later_bttn)
+            )
+        self.wait.until(
+            EC.text_to_be_present_in_element_attribute(
+                self.watch_later_bttn, 'aria-pressed', 'true')
+        )
+        return button.get_attribute("aria-pressed")

@@ -5,14 +5,6 @@ from kinopoisk_page import KinopoiskPage
 from later_list_page import AddtolistPage
 from random_film import RandomFilmPage
 from ranking_film_page import FilmPage
-from selenium import webdriver
-
-
-@pytest.fixture
-def driver():
-    browser = webdriver.Chrome()
-    yield browser
-    browser.quit()
 
 
 @allure.title("Тестирование поля ввода")
@@ -32,7 +24,7 @@ def test_input_title_movie(driver):
         "название, введенное в прошлом шаге"
     ):
         assert entered_text == "Человек-паук"
-    f"Ожидали 'Человек-паук', но в поле:'{entered_text}'"
+        f"Ожидали 'Человек-паук', но в поле:'{entered_text}'"
 
 
 @allure.title("Тестирование воспроизведения фильма")
@@ -49,6 +41,11 @@ def test_play_movie(driver) -> None:
         "Воспроизведение фильма путем нажатия на кнопку 'Смотреть'"
     ):
         kinopoisk_page.play_movie("Смешарики")
+    with allure.step("Проверка, что фильм воспроизводится"):
+        button_status = kinopoisk_page.get_play_button_status()
+        assert button_status == "Пауза", \
+            "Ошибка! Атрибут aria-label не равен 'Пауза', \
+            фильм не воспроизводится"
 
 
 @allure.title("Тестирование выставления оценки фильму")
@@ -63,6 +60,10 @@ def test_ranking_film(driver):
     film_page = FilmPage(driver)
     with allure.step("Выставление оценки фильму"):
         film_page.ranking_film(1)
+    with allure.step("Проверка, что звезда на странице закрасилась"):
+        is_rated = film_page.is_star_filled(1)
+        assert is_rated is True, \
+            "Ошибка! Звезда с оценкой 1 не закрасилась на сайте"
 
 
 @allure.title("Тестирование добавления фильма в список 'Смотреть позже'")
@@ -77,6 +78,10 @@ def test_add_film_on_the_list(driver):
     later_list = AddtolistPage(driver)
     with allure.step("Добавление фильма в список 'Смотреть позже'"):
         later_list.add_film_on_list()
+    with allure.step("Проверка на добавление фильма в список"):
+        button_status = later_list.get_button_pressed_status()
+        assert button_status == "true", \
+            "Ошибка! Атрибут aria-pressed не равен true, фильм не добавился"
 
 
 @allure.title("Тестирование функуции 'генерация случайного фильма'")

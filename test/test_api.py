@@ -32,8 +32,8 @@ def test_search_for_a_movie_by_title():
         data = resp.json()
         assert "docs" in data
         assert len(data["docs"]) > 0
-    with allure.step("Проверка, что фильм присутсвует в перых 6 строках"):
-        movie = data["docs"][5]
+    with allure.step("Проверка, что фильм присутсвует в списке"):
+        movie = data["docs"][0]
         assert "id" in movie
         assert "Мстители" in movie["name"]
 

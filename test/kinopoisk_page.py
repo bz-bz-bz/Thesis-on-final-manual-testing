@@ -20,6 +20,7 @@ class KinopoiskPage:
         self.movie = (By.CSS_SELECTOR, "[data-tid='SuggestListItem']")
         self.watch_button = (By.CSS_SELECTOR, "button[name='Watch']")
         self.movie_title = (By.CSS_SELECTOR, "h1 span[data-tid]")
+        self.play_bttn = (By.CSS_SELECTOR, "button[data-tid='PlayToggle']")
 
     def play_movie(self, text: str) -> None:
         """Ищет фильм через поисковую строку и запускает его воспроизведение.
@@ -31,6 +32,13 @@ class KinopoiskPage:
             EC.visibility_of_element_located(self.searchbox)).send_keys(text)
         self.wait.until(EC.presence_of_element_located(self.movie)).click()
         self.wait.until(EC.element_to_be_clickable(self.watch_button)).click()
+
+    def get_play_button_status(self) -> str:
+        """Возвращает текстовое значение атрибута aria-label у кнопки."""
+        button = self.wait.until(
+            EC.presence_of_element_located(self.play_bttn)
+            )
+        return button.get_attribute("aria-label")
 
     def search_movie(self, text: str) -> str:
         """Вводит название фильма в поиск,

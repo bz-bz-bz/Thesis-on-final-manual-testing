@@ -28,3 +28,14 @@ class FilmPage:
             )
         self.wait.until(
             EC.element_to_be_clickable(concrete_star_locator)).click()
+
+    def is_star_filled(self, score: int) -> bool:
+        """Проверяет, закрасилась ли звезда с выбранной оценкой."""
+        locator_string = (
+            self.stars[0],
+            self.stars[1].format(score)
+        )
+        star_element = self.wait.until(
+            EC.presence_of_element_located(locator_string)
+            )
+        return "styles_rootHighlighted" in star_element.get_attribute("class")
